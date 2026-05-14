@@ -1,0 +1,11 @@
+flask==3.0.0
+
+transformers==4.42.0
+torch>=2.0.0
+sentencepiece
+sacremoses
+
+scikit-learn==1.5.0
+numpy
+scipy
+joblib

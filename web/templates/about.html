@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Documentation | Machine Translation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="page-about">
+
+<div class="app-container">
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="header-content">
+            <h1>Project Documentation</h1>
+            <p class="subtitle">English ↔ Arabic Machine Translation System</p>
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav class="primary-nav">
+        <div class="nav-container">
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link">Translation Interface</a></li>
+                <li><a href="/about" class="nav-link active">Documentation</a></li>
+                <li><a href="/chatbot" class="nav-link">System Assistant</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HERO -->
+        <section class="card about-hero">
+            <div class="hero-eyebrow">Project Documentation</div>
+            <h2>English ↔ Arabic Machine Translation System</h2>
+            <p class="hero-lead">
+                An academic AI system that combines spell correction, transformer-based translation,
+                and a guided assistant to demonstrate real-world NLP deployment.
+            </p>
+            <div class="hero-metrics">
+                <div class="metric">
+                    <span class="metric-label">Models</span>
+                    <span class="metric-value">MarianMT + GRU Seq2Seq</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Languages</span>
+                    <span class="metric-value">English ↔ Arabic</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Platform</span>
+                    <span class="metric-value">Web Application</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="about-grid">
+
+            <!-- MAIN COLUMN -->
+            <section class="about-main">
+
+                <div class="card about-card">
+                    <h2>1. Introduction & Background</h2>
+                    <p>
+                        This project is an academic Machine Translation (MT) system developed
+                        for Artificial Intelligence and Natural Language Processing coursework.
+                        It focuses on translating text between English and Arabic using deep learning models.
+                    </p>
+                    <p>
+                        English ↔ Arabic translation presents challenges due to differences in grammar,
+                        morphology, and writing direction. This system addresses these challenges using
+                        transformer-based architectures and preprocessing techniques.
+                    </p>
+                </div>
+
+                <div class="card about-card">
+                    <h2>2. System Overview</h2>
+                    <ul class="about-list">
+                        <li>Bidirectional English ↔ Arabic translation</li>
+                        <li>Automatic English spell correction</li>
+                        <li>Web-based user interface</li>
+                        <li>AI chatbot for system guidance</li>
+                    </ul>
+                </div>
+
+                <div class="card about-card">
+                    <h2>3. System Architecture</h2>
+                    <div class="arch-steps">
+                        <span class="arch-step">User Input</span>
+                        <span class="arch-divider"></span>
+                        <span class="arch-step">Web UI</span>
+                        <span class="arch-divider"></span>
+                        <span class="arch-step">Flask Backend</span>
+                        <span class="arch-divider"></span>
+                        <span class="arch-step">Spell Correction (GRU)</span>
+                        <span class="arch-divider"></span>
+                        <span class="arch-step">Translation (MarianMT)</span>
+                        <span class="arch-divider"></span>
+                        <span class="arch-step">Output</span>
+                    </div>
+                </div>
+
+                <div class="card about-card">
+                    <h2>4. Data Collection</h2>
+                    <ul class="about-list">
+                        <li>Dataset: OpenSubtitles English–Arabic corpus</li>
+                        <li>Training size: ~30,000 sentence pairs</li>
+                        <li>Domain: Conversational subtitles</li>
+                    </ul>
+                    <p>
+                        A reduced dataset was used due to hardware limitations, which is common
+                        in academic environments.
+                    </p>
+                </div>
+
+                <div class="card about-card">
+                    <h2>5. Model Development</h2>
+
+                    <div class="model-block">
+                        <h3>5.1 Translation Model</h3>
+                        <p>
+                            MarianMT transformer models are used for English ↔ Arabic translation,
+                            employing encoder-decoder attention mechanisms.
+                        </p>
+                    </div>
+
+                    <div class="model-block">
+                        <h3>5.2 Spell Correction Model</h3>
+                        <p>
+                            A character-level Seq2Seq GRU model corrects English spelling errors
+                            before translation to improve output quality.
+                        </p>
+                    </div>
+
+                    <div class="model-block">
+                        <h3>5.3 Chatbot Model</h3>
+                        <p>
+                            The chatbot uses TF-IDF vectorization and Logistic Regression to classify
+                            user intent and provide system explanations.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card about-card">
+                    <h2>6. Techniques Implemented</h2>
+                    <ul class="about-list about-list-columns">
+                        <li>Neural Machine Translation</li>
+                        <li>Transformer Architecture</li>
+                        <li>Sequence-to-Sequence Learning</li>
+                        <li>Attention Mechanisms</li>
+                        <li>TF-IDF Vectorization</li>
+                        <li>REST API with Flask</li>
+                    </ul>
+                </div>
+
+                <!-- 🔹 SYSTEM MANUAL (NEW SECTION) -->
+                <div class="card about-card">
+                    <h2>7. System Manual</h2>
+
+                    <h3>7.1 System Requirements</h3>
+                    <ul class="about-list">
+                        <li>Python 3.9 or higher</li>
+                        <li>Minimum 8 GB RAM (16 GB recommended)</li>
+                        <li>At least 10 GB free disk space</li>
+                        <li>Windows or Linux operating system</li>
+                    </ul>
+
+                    <h3>7.2 Installation Steps</h3>
+                    <ol class="about-list">
+                        <li>Download or clone the project repository</li>
+                        <li>Create a virtual environment (recommended)</li>
+                        <li>Install dependencies using <code>pip install -r requirements.txt</code></li>
+                    </ol>
+
+                    <h3>7.3 Running the System</h3>
+                    <p>
+                        Start the Flask server by running:
+                    </p>
+                    <pre>python app.py</pre>
+                    <p>
+                        Then open a browser and visit:
+                    </p>
+                    <pre>http://127.0.0.1:5000</pre>
+                </div>
+
+                <div class="card about-card">
+                    <h2>8. Conclusion & Self-Reflection</h2>
+                    <div class="reflection-grid">
+                        <div>
+                            <h3>Strengths</h3>
+                            <ul class="about-list">
+                                <li>End-to-end AI system</li>
+                                <li>Clear modular architecture</li>
+                                <li>Practical NLP deployment</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3>Limitations</h3>
+                            <ul class="about-list">
+                                <li>Limited dataset size</li>
+                                <li>English-only spell correction</li>
+                                <li>Domain-dependent translation quality</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <p>
+                        This project strengthened practical understanding of NLP pipelines,
+                        model integration, and AI system documentation.
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- ASIDE -->
+            <aside class="about-aside">
+                <div class="card about-card highlight-card">
+                    <h2>At a Glance</h2>
+                    <div class="glance-item">
+                        <span class="glance-label">Backend</span>
+                        <span class="glance-value">Flask (Python)</span>
+                    </div>
+                    <div class="glance-item">
+                        <span class="glance-label">Translation</span>
+                        <span class="glance-value">Transformer (MarianMT)</span>
+                    </div>
+                    <div class="glance-item">
+                        <span class="glance-label">Spell Correction</span>
+                        <span class="glance-value">GRU Seq2Seq</span>
+                    </div>
+                    <div class="glance-item">
+                        <span class="glance-label">Chatbot</span>
+                        <span class="glance-value">TF-IDF + Logistic Regression</span>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <p class="copyright">
+                © 2024 Machine Translation Project | Academic AI System
+            </p>
+        </div>
+    </footer>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English ↔ Arabic Translator | Professional Translation System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="page-translate">
+    <div class="app-container">
+        <!-- Fixed Header -->
+        <header class="site-header">
+            <div class="header-content">
+                <h1>Professional Translation System</h1>
+                <p class="subtitle">Enterprise-grade English ↔ Arabic Translation</p>
+            </div>
+        </header>
+
+        <!-- Static Navigation -->
+        <nav class="primary-nav">
+            <div class="nav-container">
+                <ul class="nav-menu">
+                    <li><a href="/" class="nav-link active">Translation</a></li>
+                    <li><a href="/about" class="nav-link">Documentation</a></li>
+                    <li><a href="/chatbot" class="nav-link">Assistant</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content Area - Static Grid -->
+        <main class="main-content">
+            <div class="translator-container">
+                <!-- Input Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Input Text</h2>
+                        <p class="card-subtitle">Enter text for translation</p>
+                    </div>
+
+                    <div class="direction-selector">
+                        <div class="select-wrapper">
+                            <select id="directionSelect" class="select-input" onchange="updateTextDirection()">
+                                <option value="en-ar">English → Arabic</option>
+                                <option value="ar-en">Arabic → English</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="textarea-wrapper">
+                        <span class="language-label" id="inputLanguageLabel">English</span>
+                        <textarea 
+                            id="inputText" 
+                            class="text-input"
+                            placeholder="Enter text to translate..."
+                            oninput="enforceLanguageInput(event)"
+                            rows="8"
+                        ></textarea>
+                    </div>
+                    
+                    <div id="inputValidation" class="validation-message" role="alert"></div>
+
+                    <div class="action-buttons">
+                        <button id="translateBtn" class="btn btn-primary" onclick="translateText()">
+                            Translate Text
+                        </button>
+                        <button class="btn btn-secondary" onclick="document.getElementById('inputText').value=''">
+                            Clear Input
+                        </button>
+                    </div>
+
+                    <div id="loading" class="loading-state">
+                        <div class="spinner"></div>
+                        <span>Processing translation request...</span>
+                    </div>
+                </div>
+
+                <!-- Output Card -->
+                <div class="card result-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Translation Result</h2>
+                        <p class="card-subtitle">Translated output will appear here</p>
+                    </div>
+                    
+                    <div class="result-content" id="result">
+                        <div class="result-label">Translation Ready</div>
+                        <p>Select translation direction, enter text, and click "Translate Text" to see results.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Fixed Footer -->
+        <footer class="site-footer">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="/" class="footer-link">Translation</a>
+                    <a href="/about" class="footer-link">Documentation</a>
+                    <a href="/chatbot" class="footer-link">Assistant</a>
+                </div>
+                <p class="copyright">© 2024 Professional Translation System v2.1.0</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

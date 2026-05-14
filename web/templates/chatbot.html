@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant | Project Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="page-chatbot">
+    <div class="app-container">
+        <header class="site-header">
+            <div class="header-content">
+                <h1>AI Project Assistant</h1>
+                <p class="subtitle">Guided support for the Translation Platform</p>
+            </div>
+        </header>
+
+        <nav class="primary-nav">
+            <div class="nav-container">
+                <ul class="nav-menu">
+                    <li><a href="/" class="nav-link">Translator</a></li>
+                    <li><a href="/about" class="nav-link">About</a></li>
+                    <li><a href="/chatbot" class="nav-link active">AI Assistant</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <div class="chatbot-shell">
+                <div class="card chat-card">
+                    <div class="chat-card-header">
+                        <div>
+                            <h2>Assistant Console</h2>
+                            <p>Ask about architecture, data, models, or usage</p>
+                        </div>
+                    </div>
+
+                    <div class="chat-messages" id="chatBox">
+                        <div class="message bot-message">
+                            <div class="message-bubble">
+                                <div class="message-meta">
+                                    <div class="chat-avatar">AI</div>
+                                    <div>
+                                        <strong>System Assistant</strong><br>
+                                        <span class="muted">Translation Platform</span>
+                                    </div>
+                                </div>
+                                <p><strong>Hello! I am your project assistant.</strong></p>
+                                <p>I can help you understand and navigate the Machine Translation system.</p>
+
+                                <p><strong>Here are some things I can help with:</strong></p>
+                                <ul>
+                                    <li>Project architecture and technical details</li>
+                                    <li>Dataset information and training process</li>
+                                    <li>Using the translation interface</li>
+                                    <li>Model specifications and performance</li>
+                                    <li>Troubleshooting common issues</li>
+                                </ul>
+
+                                <div class="suggested-questions">
+                                    <div class="suggestion-chip" onclick="askQuestion('What models are used?')">What models are used?</div>
+                                    <div class="suggestion-chip" onclick="askQuestion('How do I translate text?')">How do I translate?</div>
+                                    <div class="suggestion-chip" onclick="askQuestion('Tell me about the dataset')">About the dataset</div>
+                                    <div class="suggestion-chip" onclick="askQuestion('Project technologies')">Technologies used</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-controls">
+                        <div class="chat-actions">
+                            <button onclick="exportConversation()" class="btn-control">Export</button>
+                            <button onclick="clearConversation()" class="btn-control">Clear</button>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-area">
+                        <div class="input-group">
+                            <input
+                                type="text"
+                                id="chatInput"
+                                class="chat-input"
+                                placeholder="Ask me about the project..."
+                                aria-label="Type your question here"
+                            >
+                            <button class="btn btn-send" onclick="sendMessage()">
+                                <span>Send</span>
+                                <span class="send-arrow">-&gt;</span>
+                            </button>
+                        </div>
+                        <p class="chat-hint">Try asking about models, dataset, or how to use the translator.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="/" class="footer-link">Translator</a>
+                    <a href="/about" class="footer-link">About Project</a>
+                    <a href="/chatbot" class="footer-link">AI Assistant</a>
+                </div>
+                <p class="copyright">Ac 2024 AI Assistant | Machine Translation System</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+    <script>
+        function askQuestion(question) {
+            document.getElementById('chatInput').value = question;
+            sendMessage();
+        }
+    </script>
+</body>
+</html>

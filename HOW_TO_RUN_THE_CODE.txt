@@ -1,0 +1,9 @@
+GET INSIDE (WEB) FILE   : cd D:\Sem5\NLP\Project\web
+
+CREATE VIRTUAL ENVIRONMENT
+ACTIVATE IT  venv\Scripts\activate
+
+INSTALL THE REQUIRNMENT.TXT    (pip install -r requirements.txt)  OR  pip install flask transformers torch scikit-learn joblib sacremoses
+
+
+RUN PYTHON.PY    python app.py
